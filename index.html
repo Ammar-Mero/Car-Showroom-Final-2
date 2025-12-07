@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة معرض السيارات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-car"></i>
+                <h1>معرض السيارات الإلكتروني</h1>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="#" class="active" data-tab="dashboard"><i class="fas fa-home"></i> لوحة التحكم</a></li>
+                    <li><a href="#" data-tab="employees"><i class="fas fa-users"></i> الموظفين</a></li>
+                    <li><a href="#" data-tab="customers"><i class="fas fa-user-friends"></i> العملاء</a></li>
+                    <li><a href="#" data-tab="cars"><i class="fas fa-car"></i> السيارات</a></li>
+                    <li><a href="#" data-tab="sales"><i class="fas fa-shopping-cart"></i> المبيعات</a></li>
+                    <li><a href="#" data-tab="reports"><i class="fas fa-chart-bar"></i> التقارير</a></li>
+                </ul>
+            </nav>
+
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <span>مدير النظام</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="dashboard-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> لوحة التحكم</h2>
+                    <div class="date-display" id="current-date"></div>
+                </div>
+
+                <!-- Statistics Cards -->
+                <div class="stats-cards">
+                    <div class="stat-card employees">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>الموظفين</h3>
+                            <div class="stat-number">25</div>
+                            <p>إجمالي عدد الموظفين</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card customers">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>العملاء</h3>
+                            <div class="stat-number">25</div>
+                            <p>إجمالي عدد العملاء</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card cars">
+                        <div class="stat-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>السيارات</h3>
+                            <div class="stat-number">25</div>
+                            <p>إجمالي السيارات في المعرض</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card sales">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>المبيعات</h3>
+                            <div class="stat-number">25</div>
+                            <p>إجمالي عمليات البيع</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Sales -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3><i class="fas fa-history"></i> أحدث المبيعات</h3>
+                        <button class="btn btn-primary" id="view-all-sales">
+                            <i class="fas fa-list"></i> عرض الكل
+                        </button>
+                    </div>
+
+                    <table id="recent-sales-table">
+                        <thead>
+                            <tr>
+                                <th>رقم العملية</th>
+                                <th>التاريخ</th>
+                                <th>العميل</th>
+                                <th>السيارة</th>
+                                <th>المبلغ</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- سيتم ملئها بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Available Cars -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3><i class="fas fa-car-side"></i> السيارات المتاحة</h3>
+                        <button class="btn btn-primary" id="view-all-cars">
+                            <i class="fas fa-car"></i> عرض جميع السيارات
+                        </button>
+                    </div>
+
+                    <table id="available-cars-table">
+                        <thead>
+                            <tr>
+                                <th>الماركة</th>
+                                <th>الموديل</th>
+                                <th>السنة</th>
+                                <th>اللون</th>
+                                <th>السعر</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- سيتم ملئها بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Employees Tab -->
+            <div id="employees" class="tab-content">
+                <div class="dashboard-header">
+                    <h2><i class="fas fa-users"></i> إدارة الموظفين</h2>
+                    <button class="btn btn-primary" id="add-employee-btn">
+                        <i class="fas fa-user-plus"></i> إضافة موظف جديد
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>قائمة الموظفين</h3>
+                        <div>
+                            <input type="text" id="employee-search" placeholder="بحث عن موظف...">
+                        </div>
+                    </div>
+
+                    <table id="employees-table">
+                        <thead>
+                            <tr>
+                                <th>رقم الموظف</th>
+                                <th>الاسم</th>
+                                <th>الوظيفة</th>
+                                <th>الهاتف</th>
+                                <th>الراتب</th>
+                                <th>تاريخ التعيين</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- سيتم ملئها بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Customers Tab -->
+            <div id="customers" class="tab-content">
+                <div class="dashboard-header">
+                    <h2><i class="fas fa-user-friends"></i> إدارة العملاء</h2>
+                    <button class="btn btn-primary" id="add-customer-btn">
+                        <i class="fas fa-user-plus"></i> إضافة عميل جديد
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>قائمة العملاء</h3>
+                        <div>
+                            <input type="text" id="customer-search" placeholder="بحث عن عميل...">
+                        </div>
+                    </div>
+
+                    <table id="customers-table">
+                        <thead>
+                            <tr>
+                                <th>رقم العميل</th>
+                                <th>الاسم</th>
+                                <th>الهاتف</th>
+                                <th>المدينة</th>
+                                <th>البريد الإلكتروني</th>
+                                <th>رقم البطاقة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- سيتم ملئها بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Cars Tab -->
+            <div id="cars" class="tab-content">
+                <div class="dashboard-header">
+                    <h2><i class="fas fa-car"></i> إدارة السيارات</h2>
+                    <button class="btn btn-primary" id="add-car-btn">
+                        <i class="fas fa-car"></i> إضافة سيارة جديدة
+                    </button>
+                </div>
+
+                <div class="tabs" id="cars-tabs">
+                    <div class="tab active" data-car-tab="all">جميع السيارات</div>
+                    <div class="tab" data-car-tab="available">المتاحة للبيع</div>
+                    <div class="tab" data-car-tab="sold">المباعة</div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>قائمة السيارات</h3>
+                        <div>
+                            <input type="text" id="car-search" placeholder="بحث عن سيارة...">
+                        </div>
+                    </div>
+
+                    <table id="cars-table">
+                        <thead>
+                            <tr>
+                                <th>رقم السيارة</th>
+                                <th>الماركة</th>
+                                <th>الموديل</th>
+                                <th>السنة</th>
+                                <th>اللون</th>
+                                <th>الحالة</th>
+                                <th>السعر</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- سيتم ملئها بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sales Tab -->
+            <div id="sales" class="tab-content">
+                <div class="dashboard-header">
+                    <h2><i class="fas fa-shopping-cart"></i> إدارة المبيعات</h2>
+                    <button class="btn btn-primary" id="add-sale-btn">
+                        <i class="fas fa-plus-circle"></i> تسجيل عملية بيع جديدة
+                    </button>
+                </div>
+
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: var(--secondary);">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>إجمالي المبيعات</h3>
+                            <div class="stat-number">19,935,000 <span style="font-size: 1rem;">ج.م</span></div>
+                            <p>القيمة الإجمالية للمبيعات</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: var(--primary);">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>متوسط قيمة البيع</h3>
+                            <div class="stat-number">797,400 <span style="font-size: 1rem;">ج.م</span></div>
+                            <p>متوسط قيمة عملية البيع</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: var(--warning);">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>أعلى شهر مبيعات</h3>
+                            <div class="stat-number">يونيو 2024</div>
+                            <p>شهر بأعلى إيرادات مبيعات</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>سجل المبيعات</h3>
+                        <div>
+                            <input type="text" id="sale-search" placeholder="بحث في المبيعات...">
+                        </div>
+                    </div>
+
+                    <table id="sales-table">
+                        <thead>
+                            <tr>
+                                <th>رقم العملية</th>
+                                <th>التاريخ</th>
+                                <th>العميل</th>
+                                <th>السيارة</th>
+                                <th>الموظف المسؤول</th>
+                                <th>المبلغ</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- سيتم ملئها بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div id="reports" class="tab-content">
+                <div class="dashboard-header">
+                    <h2><i class="fas fa-chart-bar"></i> التقارير والإحصائيات</h2>
+                    <button class="btn btn-primary" onclick="window.print()">
+                        <i class="fas fa-print"></i> طباعة التقرير
+                    </button>
+                </div>
+
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #8b5cf6;">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>أكثر الماركات مبيعاً</h3>
+                            <div class="stat-number">مرسيدس</div>
+                            <p>5 سيارات مباعة</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #0ea5e9;">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>أفضل موظف مبيعات</h3>
+                            <div class="stat-number">محمد خالد</div>
+                            <p>4 عمليات بيع</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #10b981;">
+                            <i class="fas fa-money-check-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>طريقة الدفع الأكثر استخداماً</h3>
+                            <div class="stat-number">النقدي</div>
+                            <p>6 عمليات دفع</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--primary);">تقرير المبيعات الشهري</h3>
+                    <table id="monthly-sales-report">
+                        <thead>
+                            <tr>
+                                <th>الشهر</th>
+                                <th>عدد المبيعات</th>
+                                <th>إجمالي المبيعات</th>
+                                <th>متوسط قيمة البيع</th>
+                                <th>أعلى عملية بيع</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>يناير 2024</td>
+                                <td>2</td>
+                                <td>1,880,000 ج.م</td>
+                                <td>940,000 ج.م</td>
+                                <td>1,120,000 ج.م</td>
+                            </tr>
+                            <tr>
+                                <td>فبراير 2024</td>
+                                <td>3</td>
+                                <td>2,910,000 ج.م</td>
+                                <td>970,000 ج.م</td>
+                                <td>1,850,000 ج.م</td>
+                            </tr>
+                            <tr>
+                                <td>مارس 2024</td>
+                                <td>2</td>
+                                <td>900,000 ج.م</td>
+                                <td>450,000 ج.م</td>
+                                <td>450,000 ج.م</td>
+                            </tr>
+                            <tr>
+                                <td>أبريل 2024</td>
+                                <td>2</td>
+                                <td>845,000 ج.م</td>
+                                <td>422,500 ج.م</td>
+                                <td>445,000 ج.م</td>
+                            </tr>
+                            <tr>
+                                <td>مايو 2024</td>
+                                <td>4</td>
+                                <td>4,020,000 ج.م</td>
+                                <td>1,005,000 ج.م</td>
+                                <td>1,550,000 ج.م</td>
+                            </tr>
+                            <tr>
+                                <td>يونيو 2024</td>
+                                <td>6</td>
+                                <td>4,160,000 ج.م</td>
+                                <td>693,333 ج.م</td>
+                                <td>960,000 ج.م</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <h3><i class="fas fa-car"></i> معرض السيارات الإلكتروني</h3>
+                <p>نظام متكامل لإدارة معارض السيارات</p>
+            </div>
+            <div>
+                <p>جميع الحقوق محفوظة &copy; <span id="current-year"></span></p>
+                <p>الإصدار 1.0.0</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="app.js"></script>
+</body>
+
+</html>
